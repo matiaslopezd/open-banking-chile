@@ -1,8 +1,74 @@
 node_modules/
 dist/
-.env
 *.log
 screenshots/
 debug/
 .DS_Store
 .claude/
+.idea/
+
+# Environment files (only .env.example is versioned)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# Secrets, keys and certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+credentials.json
+secrets.json
+auth.json
+service-account*.json
+
+# SSH private keys
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.ppk
+
+# Package manager auth (frequent leak vector via _authToken)
+.npmrc
+.yarnrc
+
+# Cloud provider credentials
+.aws/
+.gcloud/
+.azure/
+
+# Terraform state (often contains secrets in plaintext)
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Local databases and dumps (may contain personal/banking data)
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+
+# Browser profiles and caches (bank session cookies live here)
+chrome-user-data/
+puppeteer-cache/
+playwright-cache/
+cookies.json
+cookies.txt
+session.json
+sessions/
+
+# Editor and OS temp files
+*.swp
+*.swo
+*~
+Thumbs.db
