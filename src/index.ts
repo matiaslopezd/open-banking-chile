@@ -40,19 +40,23 @@ export function getBank(id: string): BankScraper | undefined {
   return banks[id];
 }
 
-// Re-export types
+// ── New architecture (BankClient + Transport) ──────────────────────────────
+// Coexists with BankScraper during the migration. Each bank migrates in its
+// own time. Canonical definitions of Movement, Balance, CreditCard,
+// ScrapeResult, BankCredentials, MovementSource, CardOwner, MOVEMENT_SOURCE
+// and CARD_OWNER live in `core/`. See core/types.ts.
+export * from "./core/index.js";
+
+// ── Legacy contract — kept while any bank remains on the old API ────────────
+// Consumers that use `getBank()` receive a BankScraper; once every bank has
+// migrated to BankClient this block is deleted (clean breaking change).
 export type {
   BankMovement,
-  MovementSource,
-  CardOwner,
   BankScraper,
-  BankCredentials,
-  ScrapeResult,
   ScraperOptions,
   CreditCardBalance,
+  AccountBalance,
 } from "./types.js";
-
-export { MOVEMENT_SOURCE, CARD_OWNER } from "./types.js";
 
 // Re-export individual banks for direct import
 export { default as bchile } from "./banks/bchile.js";
